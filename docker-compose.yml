@@ -72,18 +72,12 @@ services:
       FORGEJO_RUNNER__server__SSH_PORT: 2222
       FORGEJO_RUNNER__server__OFFLINE_MODE: "true"
       FORGEJO_RUNNER__security__INSTALL_LOCK: "true"
+      FORGEJO_URL: ${SCHEMA:-http}://${FORGEJO_HOST}/
       FORGEJO_SHARED_SECRET: ${FORGEJO_SHARED_SECRET}
-    command:
-      - /bin/sh
-      - -ce
-      - |
-        while : ; do
-          forgejo-runner create-runner-file --connect --instance ${SCHEMA:-http}://${FORGEJO_HOST} --name runner --secret ${FORGEJO_SHARED_SECRET} && break ;
-          sleep 1 ;
-        done ;
-        forgejo-runner daemon --config /data/config.yml
+    command: ["/bin/sh", "/start.sh"]
     volumes:
       - ./assets/forgejo-runner-config.yml:/data/config.yml:ro
+      - ./assets/forgejo-runner-start.sh:/start.sh:ro
 
   nginx:
     image: docker.io/library/nginx:latest
