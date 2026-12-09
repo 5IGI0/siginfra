@@ -1,1 +1,1 @@
-[WIP] rootless podman-based self-hosted development infrastructure (git, actions, SSO, ...)
+[WIP] rootless podman-based self-hosted development infrastructure (git, actions, ...)
