@@ -34,8 +34,8 @@ services:
       FORGEJO__badges__ENABLED: "false" # Information leaks using third-party services, so disable by default
       FORGEJO__badges__GENERATOR_URL_TEMPLATE: "https://127.0.0.1:0/{{.label}}-{{.text}}-{{.color}}"
       FORGEJO__server__PROTOCOL: http
-      FORGEJO__server__DOMAIN: git.${HOST}
-      FORGEJO__server__ROOT_URL: ${SCHEMA:-http}://git.${HOST}/
+      FORGEJO__server__DOMAIN: ${FORGEJO_HOST}
+      FORGEJO__server__ROOT_URL: ${SCHEMA:-http}://${FORGEJO_HOST}/
       FORGEJO__server__HTTP_PORT: 3000
       FORGEJO__server__SSH_PORT: 2222
       FORGEJO__server__SSH_LISTEN_PORT: 2222
@@ -91,6 +91,8 @@ services:
     ports:
       - "${NGINX_PORT:-8000}:8000"
     volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx.conf:/etc/nginx/templates/default.conf.template:ro
+    environment:
+      FORGEJO_HOST: ${FORGEJO_HOST}
     depends_on:
       - forgejo
