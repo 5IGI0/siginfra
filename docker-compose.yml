@@ -68,7 +68,7 @@ services:
     environment:
       RUN_MODE: prod
       DOCKER_HOST: tcp://podman:5656
-      FORGEJO_RUNNER__server__ROOT_URL: http://forgejo:3000/
+      FORGEJO_RUNNER__server__ROOT_URL: ${SCHEMA:-http}://${FORGEJO_HOST}/
       FORGEJO_RUNNER__server__SSH_PORT: 2222
       FORGEJO_RUNNER__server__OFFLINE_MODE: "true"
       FORGEJO_RUNNER__security__INSTALL_LOCK: "true"
@@ -78,7 +78,7 @@ services:
       - -ce
       - |
         while : ; do
-          forgejo-runner create-runner-file --connect --instance http://forgejo:3000 --name runner --secret ${FORGEJO_SHARED_SECRET} && break ;
+          forgejo-runner create-runner-file --connect --instance ${SCHEMA:-http}://${FORGEJO_HOST} --name runner --secret ${FORGEJO_SHARED_SECRET} && break ;
           sleep 1 ;
         done ;
         forgejo-runner daemon --config /data/config.yml

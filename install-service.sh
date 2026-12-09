@@ -29,6 +29,11 @@ UNIT
 systemctl --user daemon-reload
 systemctl --user enable --now siginfra.service
 # Start the user manager at boot, without needing a login.
-loginctl enable-linger "$(id -un)"
+if [ "$(loginctl show-user "$(id -un)" -p Linger --value 2>/dev/null)" != "yes" ]; then
+    loginctl enable-linger "$(id -un)" 2>/dev/null || {
+        echo "Warning: could not enable lingering, the service won't start at boot." >&2
+        echo "Run as root: loginctl enable-linger $(id -un)" >&2
+    }
+fi
 
 echo "Installed. Logs: journalctl --user -u siginfra -f"
